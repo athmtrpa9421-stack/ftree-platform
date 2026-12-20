@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { generateKeyPairSync, sign as signJwt } from "node:crypto";
-import { verifyGitHubActionsToken } from "./verify-github-actions-oidc.mjs";
+import { requestGitHubActionsOidcToken, verifyGitHubActionsToken } from "./verify-github-actions-oidc.mjs";
 
 const ISSUER = "https://token.actions.githubusercontent.com";
 const now = 1_800_000_000;
@@ -127,4 +127,37 @@ test("rejects a signing key that does not match the JWT key identifier", async (
     verifyGitHubActionsToken(makeToken(), expected, mockFetch({ ...publicJwk, kid: "another-key", use: "sig" }), now),
     /No trusted GitHub RSA signing key/
   );
+});
+
+
+test("requests an OIDC token from the GitHub runner token endpoint without exposing it", async () => {
+  const expectedToken = makeToken();
+  const env = {
+    ACTIONS_ID_TOKEN_REQUEST_URL: "https://vstoken.actions.githubusercontent.com/_apis/oidc/token?api-version=2.0",
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner-request-token",
+    FTREE_OIDC_AUDIENCE: "ftree-sandbox"
+  };
+  let observedUrl;
+  const token = await requestGitHubActionsOidcToken(env, async (input, init) => {
+    observedUrl = new URL(String(input));
+    assert.equal(new Headers(init?.headers).get("authorization"), "Bearer runner-request-token");
+    return new Response(JSON.stringify({ value: expectedToken }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  });
+  assert.equal(token, expectedToken);
+  assert.equal(observedUrl.hostname, "vstoken.actions.githubusercontent.com");
+  assert.equal(observedUrl.searchParams.get("audience"), "ftree-sandbox");
+});
+
+test("rejects an untrusted Actions token request host before sending the runner credential", async () => {
+  let fetchCalled = false;
+  await assert.rejects(
+    requestGitHubActionsOidcToken({
+      ACTIONS_ID_TOKEN_REQUEST_URL: "https://attacker.example/token",
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner-request-token"
+    }, async () => { fetchCalled = true; throw new Error("must not fetch"); }),
+    /expected HTTPS origin/
+  );
+  assert.equal(fetchCalled, false);
 });
