@@ -28,7 +28,7 @@ function makeToken(overrides = {}, signingKey = privateKey, kid = "ftree-test-ke
   const header = b64({ alg: "RS256", typ: "JWT", kid });
   const payload = b64({
     iss: ISSUER,
-    sub: `repo:${expected.repository}:ref:${expected.ref}`,
+    sub: `repo:${expected.repositoryOwner}@${expected.repositoryOwnerId}/${expected.repository.split("/")[1]}@${expected.repositoryId}:ref:${expected.ref}`,
     aud: expected.audience,
     iat: now - 30,
     exp: now + 300,
@@ -90,7 +90,8 @@ test("rejects repository, owner, workflow, branch, event and audience mismatches
     [{ workflow_ref: "attacker/workflow.yml" }, /claim mismatch: workflow_ref/],
     [{ ref: "refs/heads/main" }, /claim mismatch: ref/],
     [{ event_name: "pull_request" }, /claim mismatch: event_name/],
-    [{ aud: "other-audience" }, /issuer or audience/]
+    [{ aud: "other-audience" }, /issuer or audience/],
+    [{ sub: `repo:${expected.repository}:ref:${expected.ref}` }, /claim mismatch: sub/]
   ];
   for (const [overrides, pattern] of cases) {
     await assert.rejects(

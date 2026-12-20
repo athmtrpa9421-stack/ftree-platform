@@ -22,6 +22,15 @@ function decodeJsonSegment(segment, name) {
   }
 }
 
+function immutableRepositorySubject(expected) {
+  const parts = expected.repository.split("/");
+  if (parts.length !== 2 || parts[0] !== expected.repositoryOwner ||
+      !expected.repositoryId || !expected.repositoryOwnerId) {
+    throw new Error("GitHub OIDC trust policy is missing immutable repository identity fields");
+  }
+  return `repo:${parts[0]}@${expected.repositoryOwnerId}/${parts[1]}@${expected.repositoryId}:ref:${expected.ref}`;
+}
+
 function expectedFromEnvironment(env) {
   const expected = {
     audience: requireString(env.FTREE_OIDC_AUDIENCE || "ftree-sandbox", "FTREE_OIDC_AUDIENCE"),
@@ -133,7 +142,7 @@ export async function verifyGitHubActionsToken(token, expected, fetchImpl = fetc
     ["workflow_ref", expected.workflowRef],
     ["event_name", expected.eventName],
     ["run_id", expected.runId],
-    ["sub", `repo:${expected.repository}:ref:${expected.ref}`]
+    ["sub", immutableRepositorySubject(expected)]
   ];
   for (const [claimName, expectedValue] of exactClaims) {
     if (String(claims[claimName] ?? "") !== expectedValue) {
