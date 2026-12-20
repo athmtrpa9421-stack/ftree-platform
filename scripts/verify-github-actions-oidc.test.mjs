@@ -157,7 +157,45 @@ test("rejects an untrusted Actions token request host before sending the runner 
       ACTIONS_ID_TOKEN_REQUEST_URL: "https://attacker.example/token",
       ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner-request-token"
     }, async () => { fetchCalled = true; throw new Error("must not fetch"); }),
-    /expected HTTPS origin/
+    /trusted GitHub Actions HTTPS origin/
   );
   assert.equal(fetchCalled, false);
+});
+
+test("accepts GitHub-owned Actions runner token endpoint subdomains", async () => {
+  for (const hostname of [
+    "vstoken.actions.githubusercontent.com",
+    "pipelines.actions.githubusercontent.com",
+    "tokenghub.actions.githubusercontent.com"
+  ]) {
+    const token = await requestGitHubActionsOidcToken({
+      ACTIONS_ID_TOKEN_REQUEST_URL: "https://" + hostname + "/_apis/oidc/token?api-version=2.0",
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner-request-token"
+    }, async () => new Response(JSON.stringify({ value: makeToken() }), {
+      status: 200, headers: { "content-type": "application/json" }
+    }));
+    assert.ok(token.length > 100);
+  }
+});
+
+test("rejects non-GitHub domains, nested lookalikes, credentials and non-HTTPS runner endpoints", async () => {
+  const badUrls = [
+    "https://attacker.example/token",
+    "https://vstoken.actions.githubusercontent.com.attacker.example/token",
+    "https://nested.vstoken.actions.githubusercontent.com/token",
+    "http://vstoken.actions.githubusercontent.com/token",
+    "https://user@vstoken.actions.githubusercontent.com/token",
+    "https://vstoken.actions.githubusercontent.com:8443/token"
+  ];
+  for (const url of badUrls) {
+    let fetchCalled = false;
+    await assert.rejects(
+      requestGitHubActionsOidcToken({
+        ACTIONS_ID_TOKEN_REQUEST_URL: url,
+        ACTIONS_ID_TOKEN_REQUEST_TOKEN: "runner-request-token"
+      }, async () => { fetchCalled = true; throw new Error("must not fetch"); }),
+      /trusted GitHub Actions HTTPS origin/
+    );
+    assert.equal(fetchCalled, false);
+  }
 });

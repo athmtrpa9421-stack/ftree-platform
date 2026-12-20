@@ -50,9 +50,10 @@ function expectedFromEnvironment(env) {
 export async function requestGitHubActionsOidcToken(env = process.env, fetchImpl = fetch) {
   const requestUrl = new URL(requireString(env.ACTIONS_ID_TOKEN_REQUEST_URL, "ACTIONS_ID_TOKEN_REQUEST_URL"));
   const requestToken = requireString(env.ACTIONS_ID_TOKEN_REQUEST_TOKEN, "ACTIONS_ID_TOKEN_REQUEST_TOKEN");
-  if (requestUrl.protocol !== "https:" || requestUrl.hostname !== "vstoken.actions.githubusercontent.com" ||
-      requestUrl.username || requestUrl.password) {
-    throw new Error("GitHub Actions OIDC request endpoint is not the expected HTTPS origin");
+  const trustedRunnerHost = /^[a-z0-9-]+\.actions\.githubusercontent\.com$/i.test(requestUrl.hostname);
+  if (requestUrl.protocol !== "https:" || !trustedRunnerHost ||
+      requestUrl.username || requestUrl.password || requestUrl.port) {
+    throw new Error("GitHub Actions OIDC request endpoint is not a trusted GitHub Actions HTTPS origin");
   }
   requestUrl.searchParams.set("audience", env.FTREE_OIDC_AUDIENCE || "ftree-sandbox");
   const response = await fetchImpl(requestUrl, {
