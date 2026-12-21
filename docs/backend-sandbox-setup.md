@@ -45,3 +45,7 @@ GitHub Actions OIDC verification is separate from end-user GitHub OAuth login. N
 ## Database changes
 
 SQL and migration templates in this branch are for review and isolated sandbox work. They are not authorization to run migrations against the original FTREE database or any production system. Historical migration execution order must be established from immutable records; do not infer it from filenames, schema state, or sandbox replays.
+
+## GitHub Actions
+
+Pushes to sandbox branches run two separate workflows: static project checks plus backend typecheck/unit/migration-ledger/dependency-audit checks, and a separate GitHub Actions OIDC sandbox verification. The OIDC workflow tests workload identity for CI; it does not activate end-user OAuth login or authorize deployment.

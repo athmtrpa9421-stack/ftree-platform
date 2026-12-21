@@ -5,7 +5,7 @@ Excluded: .env files, .tmp, node_modules, backups, logs, original-DB compatibili
 Files included from the prepared worktree: 148
 
 25850cbb879d3a77e4fda8c490ecd50526f1e3ed404703e2251025ead0efd533  .env.example
-8153301f8c72f1288992f756f307c4732d6db4244558cb55e1a64b27a26baf54  .github/workflows/ci.yml
+29e170b75d49f60b701661e3d4c8d02abcc59816bf8c8cac99f4278a2ed509bc  .github/workflows/ci.yml
 c7b32717ea02d9e0aec8b5b0c601e630d653c87fb854332de2c0ae83240063e3  .github/workflows/ftree-oidc-sandbox.yml
 e6b3cfe3f765b4d9824cf3db682880df2d376cce8ee18098c48324713dcfd0eb  .gitignore
 6be700f1dcda4e4f9553c55df1a8090eb1690f18f93e8a53d976adc6fd50ce44  README.md
@@ -13,7 +13,7 @@ a26d9099b9505891d289c576f7bdf6cf59918217ed97df74ccedf67e014c4612  database/schem
 f34db9e70cc0e5543baaba958f397deaa8454aa1c0b564b0d707063ce5111147  docs/architecture/architecture-decisions/ADR-0001.md
 d160f589c3c14b38944b9ad996c1254c775e8ced1e20186539d0bc5482e2d4e7  docs/architecture/database-architecture.md
 499c815ed25476c3a7ffbf958b477e0c9ad461ef309179a664eaaede6767c854  docs/architecture/system-architecture.md
-2526221d707d16a015386fd138ec17acc2f3fc493310956df4953e6d19c4b6c8  docs/backend-sandbox-setup.md
+9c0ae18fb6f11db8c30095203a11b6d91fcca539b393647d2ae03e6bc8fbfa32  docs/backend-sandbox-setup.md
 26d2f58de4347aaa2ef0f04731062415aa46f834c36f3225ecc704ffb6bd2ddf  docs/requirements/PRD.md
 db0260d0019ebd5d54da950b9c16ff5c392ac7bbb5e23fa08650bafb8a1c0e3e  docs/roadmap/roadmap.md
 3fce7f24dcdb2ed679fd1d6d004d9988853cf7a8a732cf5d9da3c4c0992278d2  docs/strategy/project-charter.md
