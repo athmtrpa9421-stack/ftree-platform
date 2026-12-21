@@ -1,0 +1,1261 @@
+{
+  "public_tables": [
+    {
+      "table": "architecture_decisions",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "claim_assessment_evidence",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "claim_assessments",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "claim_contradictions",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "claim_governance_events",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "claim_governance_evidence",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "contradiction_evidence",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "decision_claim_links",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "decision_contradiction_links",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "decision_events",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "decision_evidence_links",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "decision_uncertainty_links",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "domains",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "evidence_provenance_snapshots",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "evidence_records",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "experiment_runs",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "experiments",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "graph_edge_history",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "ftree_history_writer"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "ftree_history_writer",
+          "privilege": "INSERT"
+        }
+      ]
+    },
+    {
+      "table": "graph_edges",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "graph_nodes",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "graph_relationship_rules",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "research_source_versions",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "research_sources",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "source_independence_assertions",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "source_reliability_assessments",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "technical_claims",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "technologies",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "DELETE",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "UPDATE",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ]
+    },
+    {
+      "table": "uncertainty_observation_evidence",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    },
+    {
+      "table": "uncertainty_observations",
+      "rls_enabled": true,
+      "force_rls": true,
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "uuid",
+          "nullable": "NO"
+        }
+      ],
+      "constraints": [],
+      "policies": [
+        {
+          "command": "INSERT",
+          "roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "command": "SELECT",
+          "roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        }
+      ]
+    }
+  ]
+}

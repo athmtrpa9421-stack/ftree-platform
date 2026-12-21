@@ -1,0 +1,21 @@
+# Template only. Copy to the sandbox root as wrangler.toml after review.
+# Do not deploy this template. It intentionally contains placeholders and no
+# Hyperdrive resource ID or secret.
+
+name = "ftree-worker-sandbox"
+main = "src/cloudflare/worker.ts"
+compatibility_date = "2026-12-20"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ACCESS_TEAM_DOMAIN = "https://YOUR-TEAM.cloudflareaccess.com"
+ACCESS_AUDIENCE = "REPLACE_WITH_ACCESS_APPLICATION_AUD_TAG"
+DATABASE_LOGIN_ROLE = "ftree_app_login"
+
+# Hyperdrive is deliberately unbound in this template.
+# Add a real binding only after separate explicit approval and after a
+# dedicated least-privilege database endpoint and identity mapping are reviewed:
+#
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "REPLACE_WITH_HYPERDRIVE_CONFIG_ID"

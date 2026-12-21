@@ -1,9 +1,24 @@
+# Local secrets and environment files
 .env
 .env.*
 !.env.example
+!.env.keycloak.example
+
+# Generated dependencies and build outputs
 node_modules/
 dist/
 build/
+coverage/
 .cache/
+
+# Local evidence, temporary databases, backups and logs
+.tmp/
+*.bak
 *.log
+
+# OS metadata
 .DS_Store
+
+# Python test/runtime artifacts
+__pycache__/
+*.py[cod]

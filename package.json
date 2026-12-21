@@ -1,0 +1,32 @@
+{
+  "name": "ftree-backend-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated Fastify backend foundation for FTREE",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_ENV=test tsx --test test/*.test.ts test/cloudflare/*.test.ts",
+    "check:github-oidc": "tsx scripts/check-github-actions-oidc.ts",
+    "test:postgres:tenant": "tsx scripts/verify-postgres-tenant-dal.ts",
+    "test:postgres:identity": "tsx scripts/verify-postgres-identity-mapping.ts",
+    "test:postgres:full-api": "bash scripts/run-full-api-postgres-integration.sh",
+    "test:postgres:full-api:run": "tsx scripts/full-api-postgres-integration.ts",
+    "smoke:health": "node scripts/smoke-health.mjs",
+    "test:migration-ledger": "python scripts/test_migration_ledger.py"
+  },
+  "dependencies": {
+    "dotenv": "18.0.10",
+    "fastify": "5.12.10",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "^8.23.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
